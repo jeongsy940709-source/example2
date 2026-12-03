@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025~2026 글로벌 전기자동차 시장 및 보조금 정책 보고서</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: rgba(30, 41, 59, 0.72);
+      --border: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #3b82f6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-indigo: #6366f1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 15% 20%, #172554 0%, #0b1120 55%, #020617 100%);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      z-index: 100;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald));
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 10%;
+    }
+
+    /* Slideshow container */
+    .deck {
+      flex: 1;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 64px 76px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 40px 64px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-emerald);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.18;
+      background: linear-gradient(135deg, #ffffff 0%, #93c5fd 60%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 28px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-emerald));
+    }
+
+    p.lead {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+      max-width: 860px;
+    }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-val {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 6px 0;
+    }
+    .kpi-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-blue { background: rgba(59,130,246,0.2); color: #93c5fd; border: 1px solid rgba(59,130,246,0.35); }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .badge-amber { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .badge-rose { background: rgba(244,63,94,0.2); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    ul.clean li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    ul.clean li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent-emerald);
+      font-weight: 700;
+    }
+    ul.clean li strong { color: #f8fafc; }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: rgba(30, 58, 138, 0.65);
+      color: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 11px 14px;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      line-height: 1.45;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: rgba(30, 41, 59, 0.35); }
+
+    /* Controls Bar */
+    .controls {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    .btn {
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: var(--accent-blue); border-color: var(--accent-blue); }
+    .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .page-indicator {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      min-width: 64px;
+      text-align: center;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      z-index: 90;
+    }
+
+    .cite {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active">
+      <div class="eyebrow">Global EV Market & Policy Report · 2025–2026</div>
+      <h1>글로벌 전기자동차 시장 현황 및<br>정부 보조금 정책 보고서</h1>
+      <p class="lead" style="margin-bottom: 32px;">
+        미국 · 유럽 · 아시아 주요국의 전기차 판매 추이, 제조사별 점유율 변화 및<br>
+        각국 정부의 최신 보조금·규제·인센티브 정책 비교 분석
+      </p>
+      <div class="grid-3" style="max-width: 780px;">
+        <div class="card" style="padding: 16px 20px;">
+          <span class="badge badge-blue">미국</span>
+          <div style="margin-top: 8px; font-weight: 700;">세액공제 폐지 후 조정·안정화</div>
+          <div class="kpi-sub">Q3 2026 점유율 6.4%</div>
+        </div>
+        <div class="card" style="padding: 16px 20px;">
+          <span class="badge badge-green">유럽</span>
+          <div style="margin-top: 8px; font-weight: 700;">가솔린차 추월 티핑 포인트</div>
+          <div class="kpi-sub">2026 누적 BEV 23.4%</div>
+        </div>
+        <div class="card" style="padding: 16px 20px;">
+          <span class="badge badge-amber">아시아</span>
+          <div style="margin-top: 8px; font-weight: 700;">중국 70% 돌파 · 한일 급성장</div>
+          <div class="kpi-sub">한국 24.2% · 일본 4.6%</div>
+        </div>
+      </div>
+      <div class="cite" style="margin-top: 28px;">기준일: 2026년 12월 | 출처: Cox Automotive, ACEA, Ember, CPCA, BusinessKorea, METI 등</div>
+    </section>
+
+    <!-- SLIDE 2: EXECUTIVE SUMMARY -->
+    <section class="slide">
+      <div class="eyebrow">01 · Executive Summary</div>
+      <h2>글로벌 주요 지역·국가별 전기차(EV/NEV) 비중 비교</h2>
+      <div class="grid-2" style="align-items: center;">
+        <div class="card">
+          <h3>2025 vs 2026 신차 판매 대비 EV 비중 (%)</h3>
+          <svg viewBox="0 0 520 300" width="100%" height="auto" style="margin-top: 8px;">
+            <!-- Grid -->
+            <line x1="50" y1="250" x2="500" y2="250" stroke="#475569" stroke-width="1.5"/>
+            <line x1="50" y1="195" x2="500" y2="195" stroke="#334155" stroke-dasharray="4"/>
+            <line x1="50" y1="140" x2="500" y2="140" stroke="#334155" stroke-dasharray="4"/>
+            <line x1="50" y1="85" x2="500" y2="85" stroke="#334155" stroke-dasharray="4"/>
+            <line x1="50" y1="30" x2="500" y2="30" stroke="#334155" stroke-dasharray="4"/>
+            <text x="12" y="254" fill="#94a3b8" font-size="11">0%</text>
+            <text x="8" y="199" fill="#94a3b8" font-size="11">20%</text>
+            <text x="8" y="144" fill="#94a3b8" font-size="11">40%</text>
+            <text x="8" y="89" fill="#94a3b8" font-size="11">60%</text>
+            <text x="8" y="34" fill="#94a3b8" font-size="11">80%</text>
+            <!-- Legend -->
+            <rect x="160" y="6" width="12" height="12" rx="2" fill="#3b82f6"/>
+            <text x="178" y="16" fill="#cbd5e1" font-size="11">2025년</text>
+            <rect x="245" y="6" width="12" height="12" rx="2" fill="#10b981"/>
+            <text x="263" y="16" fill="#cbd5e1" font-size="11">2026년 (누적/하반기)</text>
+            <!-- US: 5.8 vs 6.4 -->
+            <rect x="75" y="234" width="24" height="16" rx="3" fill="#3b82f6"/>
+            <rect x="103" y="232" width="24" height="18" rx="3" fill="#10b981"/>
+            <text x="101" y="226" fill="#f8fafc" font-size="10" text-anchor="middle">6.4%</text>
+            <text x="101" y="270" fill="#cbd5e1" font-size="12" text-anchor="middle">미국</text>
+            <!-- EU: 19.5 vs 23.4 -->
+            <rect x="165" y="196" width="24" height="54" rx="3" fill="#3b82f6"/>
+            <rect x="193" y="185" width="24" height="65" rx="3" fill="#10b981"/>
+            <text x="191" y="179" fill="#f8fafc" font-size="10" text-anchor="middle">23.4%</text>
+            <text x="191" y="270" fill="#cbd5e1" font-size="12" text-anchor="middle">유럽</text>
+            <!-- China: 54.5 vs 70.0 -->
+            <rect x="255" y="100" width="24" height="150" rx="3" fill="#3b82f6"/>
+            <rect x="283" y="57" width="24" height="193" rx="3" fill="#10b981"/>
+            <text x="281" y="51" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">70%+</text>
+            <text x="281" y="270" fill="#cbd5e1" font-size="12" text-anchor="middle">중국(NEV)</text>
+            <!-- Korea: 13.0 vs 24.2 -->
+            <rect x="345" y="214" width="24" height="36" rx="3" fill="#3b82f6"/>
+            <rect x="373" y="183" width="24" height="67" rx="3" fill="#10b981"/>
+            <text x="371" y="177" fill="#f8fafc" font-size="10" text-anchor="middle">24.2%</text>
+            <text x="371" y="270" fill="#cbd5e1" font-size="12" text-anchor="middle">한국</text>
+            <!-- Japan: 1.8 vs 4.6 -->
+            <rect x="435" y="245" width="24" height="5" rx="2" fill="#3b82f6"/>
+            <rect x="463" y="237" width="24" height="13" rx="3" fill="#10b981"/>
+            <text x="461" y="231" fill="#f8fafc" font-size="10" text-anchor="middle">4.6%</text>
+            <text x="461" y="270" fill="#cbd5e1" font-size="12" text-anchor="middle">일본</text>
+          </svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <h3>핵심 트렌드 요약</h3>
+            <ul class="clean">
+              <li><strong>미국:</strong> 2025년 9월 말 연방 세액공제 폐지로 Q4 급락 후, 2026년 3분기 6.4%로 반등하며 안정화.</li>
+              <li><strong>유럽:</strong> 2026년 1~10월 BEV 비중 23.4% 기록, 사상 최초로 12개월 누적 가솔린차 판매량 추월.</li>
+              <li><strong>중국:</strong> 2026년 하반기 월간 NEV 침투율 70% 돌파, 내연기관차 대체 가속화.</li>
+              <li><strong>한국·일본:</strong> 한국 24.2%로 급증(수입산 43.8% 점유), 일본도 2026년 10월 월간 4.6%로 변곡점 진입.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>정책 패러다임의 전환</h3>
+            <p class="kpi-sub" style="font-size: 0.95rem; color: #e2e8f0;">
+              보편적 구매 보조금 시대에서 <strong>소득 연동 · 자국 생산 우대 · 탄소발자국 연계</strong> 방식으로 글로벌 정책 기조가 전면 재편되었습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: US MARKET STATUS -->
+    <section class="slide">
+      <div class="eyebrow">02 · United States Market</div>
+      <h2>미국 시장 현황: 세액공제 폐지 전후 판매 추이</h2>
+      <div class="grid-2" style="align-items: center;">
+        <div class="card">
+          <h3>분기별 BEV 판매량 추이 (단위: 대)</h3>
+          <svg viewBox="0 0 500 280" width="100%" height="auto" style="margin-top: 10px;">
+            <line x1="45" y1="230" x2="480" y2="230" stroke="#475569" stroke-width="1.5"/>
+            <line x1="45" y1="150" x2="480" y2="150" stroke="#334155" stroke-dasharray="4"/>
+            <line x1="45" y1="70" x2="480" y2="70" stroke="#334155" stroke-dasharray="4"/>
+            <text x="10" y="234" fill="#94a3b8" font-size="10">0</text>
+            <text x="6" y="154" fill="#94a3b8" font-size="10">25만</text>
+            <text x="6" y="74" fill="#94a3b8" font-size="10">50만</text>
+            <!-- Q3 25: 434,279 -->
+            <rect x="65" y="91" width="52" height="139" rx="4" fill="#f43f5e"/>
+            <text x="91" y="84" fill="#fda4af" font-size="10" font-weight="bold" text-anchor="middle">434,279</text>
+            <text x="91" y="250" fill="#cbd5e1" font-size="11" text-anchor="middle">25 Q3</text>
+            <!-- Q4 25: 234,171 -->
+            <rect x="150" y="155" width="52" height="75" rx="4" fill="#3b82f6"/>
+            <text x="176" y="148" fill="#f8fafc" font-size="10" text-anchor="middle">234,171</text>
+            <text x="176" y="250" fill="#cbd5e1" font-size="11" text-anchor="middle">25 Q4</text>
+            <!-- Q1 26: 216,399 -->
+            <rect x="235" y="161" width="52" height="69" rx="4" fill="#3b82f6"/>
+            <text x="261" y="154" fill="#f8fafc" font-size="10" text-anchor="middle">216,399</text>
+            <text x="261" y="250" fill="#cbd5e1" font-size="11" text-anchor="middle">26 Q1</text>
+            <!-- Q2 26: 247,226 -->
+            <rect x="320" y="151" width="52" height="79" rx="4" fill="#3b82f6"/>
+            <text x="346" y="144" fill="#f8fafc" font-size="10" text-anchor="middle">247,226</text>
+            <text x="346" y="250" fill="#cbd5e1" font-size="11" text-anchor="middle">26 Q2</text>
+            <!-- Q3 26: 262,649 -->
+            <rect x="405" y="146" width="52" height="84" rx="4" fill="#10b981"/>
+            <text x="431" y="139" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">262,649</text>
+            <text x="431" y="250" fill="#cbd5e1" font-size="11" text-anchor="middle">26 Q3</text>
+          </svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <h3>선구매 급등 후 시장 조정(Reset)</h3>
+            <ul class="clean">
+              <li><strong>2025 Q3 정점:</strong> 연방 세액공제 종료(9/30) 직전 선구매가 몰리며 단일 분기 역대 최고치(43.4만 대, 점유율 10% 돌파) 기록.</li>
+              <li><strong>2025 Q4 급락:</strong> 보조금 폐지 직후 전분기 대비 46% 급감(23.4만 대, 5.8%). 2025년 연간 총 127만 대 마감.</li>
+              <li><strong>2026 Q3 반등:</strong> 26.2만 대(전분기 대비 +6.1%, 점유율 6.4%)로 저점을 다지고 안정화 국면 진입.</li>
+              <li><strong>하이브리드 강세:</strong> HEV·PHEV 포함 전체 전동화 차량은 미국 신차 판매의 약 <strong>25%</strong> 차지.</li>
+            </ul>
+          </div>
+          <div class="cite">출처: Cox Automotive / Kelley Blue Book, U.S. EIA (2025~2026)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: US SHARE & SUBSIDIES -->
+    <section class="slide">
+      <div class="eyebrow">03 · United States Share & Policy</div>
+      <h2>미국 제조사별 점유율 및 연방·주 정부 보조금 정책</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>주요 제조사별 시장 점유율</h3>
+          <ul class="clean" style="margin-top: 8px;">
+            <li><strong>테슬라 (1위, 45~55%):</strong> Model Y(단일 모델 BEV 30% 이상)와 Model 3 중심으로 보조금 폐지 이후에도 과반 수준 점유율 방어.</li>
+            <li><strong>GM (2위):</strong> 얼티엄 기반 쉐보레 이쿼녹스 EV·블레이저 EV 호조로 레거시 완성차 중 확고한 2위.</li>
+            <li><strong>포드 & 현대차그룹 (3위권):</strong> 포드는 하이브리드 비중 확대 선회, 현대차그룹은 아이오닉 5 및 조지아 메타플랜트(HMGMA) 현지 생산으로 대응.</li>
+            <li><strong>성장 브랜드:</strong> 2026년 회복기 리비안(Q3 YoY +46%), 토요타/렉서스 약진.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>연방 세액공제 폐지 & 주 정부 리베이트</h3>
+          <ul class="clean" style="margin-top: 8px;">
+            <li><strong>연방 공제 조기 폐지 (OBBBA):</strong> 2025.9.30부로 신규(30D $7,500), 중고(25E $4,000), 상업용(45W) 전면 폐지. 충전기 공제(30C)도 2026.6.30 종료.</li>
+            <li><strong>대체 혜택:</strong> 미국 내 생산 신차 구매 시 연 최대 $10,000 대출 이자 소득공제(2028년까지).</li>
+            <li><strong>캘리포니아:</strong> MyFirstEV($3,500), 저소득 폐차 교체 CC4A(최대 $12,000).</li>
+            <li><strong>뉴욕·뉴저지·콜로라도:</strong> NY Drive Clean($2,000), NJ Charge Up(최대 $4,000), CO 세액공제(최대 $3,250) + VXC(최대 $9,000).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cite">출처: J.D. Power, Tax Foundation, Bipartisan Policy Center, CARB, NYSERDA</div>
+    </section>
+
+    <!-- SLIDE 5: EUROPE MARKET & SHARE -->
+    <section class="slide">
+      <div class="eyebrow">04 · European Market</div>
+      <h2>유럽 시장 현황: 가솔린차 추월 및 3파전 구도</h2>
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="card">
+          <span class="badge badge-blue">2025년 연간</span>
+          <div class="kpi-val">19.5%</div>
+          <div class="kpi-sub">BEV 258.5만 대 등록 (YoY +29.7%)<br>노르웨이 96~98%, 덴마크 68.5%</div>
+        </div>
+        <div class="card">
+          <span class="badge badge-green">2026년 1~10월</span>
+          <div class="kpi-val">23.4%</div>
+          <div class="kpi-sub">사상 최초 12개월 누적 기준<br>가솔린차 판매량 추월 (Ember)</div>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">2026년 10월 월간</span>
+          <div class="kpi-val">29.8%</div>
+          <div class="kpi-sub">전년 동월 대비 +61.4% 급증<br>프랑스·독일 판매 반등 견인</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>주요 제조사별 경쟁 구도 재편</h3>
+        <div class="grid-3" style="margin-top: 10px;">
+          <div>
+            <strong style="color:#93c5fd;">1. 폭스바겐 그룹 (1위 유지)</strong>
+            <p class="kpi-sub" style="margin-top:4px;">VW ID.3/ID.4, 스코다 엘로크(Elroq) 등 다층적 라인업으로 유럽 EV 시장 1위 수성.</p>
+          </div>
+          <div>
+            <strong style="color:#fda4af;">2. 테슬라 (4위권 하락)</strong>
+            <p class="kpi-sub" style="margin-top:4px;">2025년 유럽 인도량 27% 감소(23.8만 대), 점유율 11.1% → 6.1%로 하락.</p>
+          </div>
+          <div>
+            <strong style="color:#6ee7b7;">3. BYD (세 자릿수 성장)</strong>
+            <p class="kpi-sub" style="margin-top:4px;">공격적 가격 정책과 현지 딜러망 확대로 유럽 내 점유율 빠르게 확대.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cite">출처: ACEA, Ember, J.D. Power (2025~2026)</div>
+    </section>
+
+    <!-- SLIDE 6: EUROPE POLICY -->
+    <section class="slide">
+      <div class="eyebrow">05 · European Policy & Regulation</div>
+      <h2>EU 규제 유연화 및 주요국 보조금 정책</h2>
+      <div class="card" style="margin-bottom: 18px;">
+        <h3>EU 차원 규제 변화: '2035년 내연기관 전면 금지' 사실상 완화</h3>
+        <p class="kpi-sub" style="font-size: 0.95rem; color: #e2e8f0;">
+          2025~2027년 CO₂ 규제 다년도 평균 산정 유연화가 도입되었으며, 2035년 신차 배출가스 100% 감축 목표를 <strong>90% 감축</strong>(유럽의회 환경위는 87.5% 제안)으로 완화해 PHEV·EREV·e-fuel 차량의 판매 경로를 열어두는 입법 협상이 진행 중입니다.
+        </p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%;">국가</th>
+            <th style="width:28%;">주요 보조금 프로그램</th>
+            <th>지원 금액 및 핵심 자격 요건</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>독일</strong></td>
+            <td>신규 EV 보조금 (30억 유로)<br><span class="badge badge-blue">2026.1 소급 적용</span></td>
+            <td>BEV 기본 <strong>3,000유로</strong> (저소득·다자녀 최대 <strong>6,000유로</strong>). 연소득 8만 유로 이하, 36개월 보유 의무, <strong>원산지 제한 없음</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>프랑스</strong></td>
+            <td>Coup de Pouce (CEE 재원)<br><span class="badge badge-green">유럽산 우대</span></td>
+            <td>소득 연동 <strong>3,000~5,700유로</strong> + 유럽산 추가 지원(1,000~2,000유로). 탄소발자국 환경점수 필수(중국산 사실상 배제).</td>
+          </tr>
+          <tr>
+            <td><strong>영국</strong></td>
+            <td>Electric Car Grant (ECG)<br><span class="badge badge-amber">2030.3까지 운영</span></td>
+            <td>지속가능성 기준 충족 시 Band 1(<strong>3,750파운드</strong>) / Band 2(<strong>1,500파운드</strong>) 즉시 할인. RRP 37,000파운드 이하.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="cite">출처: europa.eu, service-public.gouv.fr, service.gov.uk (2026)</div>
+    </section>
+
+    <!-- SLIDE 7: ASIA - CHINA -->
+    <section class="slide">
+      <div class="eyebrow">06 · Asia Market — China</div>
+      <h2>중국 시장: NEV 침투율 70% 돌파 및 적자생존</h2>
+      <div class="grid-2">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="card">
+            <span class="badge badge-green">신에너지차(NEV) 침투율</span>
+            <div class="kpi-val">70%+ <span style="font-size:1rem; color:#94a3b8;">(2026 하반기)</span></div>
+            <div class="kpi-sub">2025년 1,280~1,300만 대(54~55%)에서 2026년 말 월간 73.2%까지 상승하며 내연기관차 대체 가속.</div>
+          </div>
+          <div class="card">
+            <h3>제조사별 점유율 (승용 NEV 기준)</h3>
+            <ul class="clean">
+              <li><strong>BYD (1위, 27.2%):</strong> 2025년 중국 내 348만 대(글로벌 419만 대+) 판매. 2026년 월 40~50만 대 유지, BEV 비중 확대.</li>
+              <li><strong>지리(Geely) (2위, 12.2%):</strong> 갤럭시·지커 등 다브랜드 전략으로 BEV 라인업 고성장.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <h3>중국 정부 정책: 직접 보조금 종료 → 인프라·교체 지원</h3>
+          <ul class="clean" style="margin-top: 10px;">
+            <li><strong>구매세 면제 축소:</strong> 중앙정부 직접 현금 보조금은 폐지되었으며, 국가 구매세 전면 면제 혜택도 2026년 기점 단계적 축소 수순.</li>
+            <li><strong>이구환신(교체 지원):</strong> 노후 내연기관차 폐차 후 NEV 교체 시 지방정부 보조금 지급으로 내수 진작.</li>
+            <li><strong>초대형 인프라 확충:</strong> 공공·개인 충전기 2,000만 기 이상 돌파 및 전고체 배터리·자율주행 공급망 집중 지원.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cite">출처: CPCA, CnEVPost, CarNewsChina, BigGo (2025~2026)</div>
+    </section>
+
+    <!-- SLIDE 8: ASIA - KOREA & JAPAN -->
+    <section class="slide">
+      <div class="eyebrow">07 · Asia Market — Korea & Japan</div>
+      <h2>한국 · 일본 시장 현황, 점유율 및 보조금 정책</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🇰🇷 한국: EV 비중 24.2% 급증 & 수입산 공세</h3>
+          <ul class="clean" style="margin-top: 8px;">
+            <li><strong>시장 성장:</strong> 2026년 1~10월 누적 33.2만 대(2025년 연간 22.1만 대 초과), 신차 대비 EV 비중 13% → <strong>24.2%</strong>.</li>
+            <li><strong>점유율 역전 위기:</strong> 국산 승용 EV 점유율이 사상 처음 50% 아래(<strong>49.0%</strong>)로 하락. 테슬라·BYD 등 수입산 43.5~43.8% 점유.</li>
+            <li><strong>정책 대응:</strong> 국내생산세액공제(대당 약 250만 원 추정) 추진, 국내 공급망 배점 강화, 배터리 리스제 실증(2,000대) 시행.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>🇯🇵 일본: 월간 4.6% 변곡점 & CEV 보조금 조기 마감</h3>
+          <ul class="clean" style="margin-top: 8px;">
+            <li><strong>시장 반등:</strong> 2025년 6만 대(1~2%)에서 2026년 1~10월 11.1만 대 이상으로 급증. 2026년 10월 월간 BEV 비중 <strong>4.6%</strong>.</li>
+            <li><strong>제조사 동향:</strong> 토요타가 bZ4X 등 라인업 확대로 사상 처음 닛산을 제치고 국내 누적 EV 1위 달성.</li>
+            <li><strong>보조금 급변:</strong> 2026년 CEV 보조금 상한을 <strong>최대 130만 엔</strong>으로 상향했으나, 수요 폭증으로 11월 20일 조기 마감(차기 75~78만 엔 축소 예고).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cite">출처: BusinessKorea, Korea JoongAng Daily, Japan Today, BigGo (2025~2026)</div>
+    </section>
+
+    <!-- SLIDE 9: GLOBAL COMPARISON -->
+    <section class="slide">
+      <div class="eyebrow">08 · Global Comparison</div>
+      <h2>글로벌 3대 권역 시장 및 정책 종합 비교</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%;">권역/국가</th>
+            <th style="width:22%;">2026 EV 비중</th>
+            <th style="width:26%;">시장 주도권</th>
+            <th>핵심 정부 정책 방향</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>미국</strong></td>
+            <td>6.4% (2026 Q3)<br><span style="font-size:0.78rem; color:#94a3b8;">전동화 전체 25%</span></td>
+            <td>테슬라 과반 방어(45~55%), GM 2위, 현대차·리비안 추격</td>
+            <td>연방 세액공제 폐지(OBBBA) → 주 정부 리베이트 및 미국산 대출이자 공제</td>
+          </tr>
+          <tr>
+            <td><strong>유럽</strong></td>
+            <td>23.4% (1~10월)<br><span style="font-size:0.78rem; color:#6ee7b7;">가솔린차 추월</span></td>
+            <td>폭스바겐 1위, 테슬라 하락(6.1%), BYD 고성장</td>
+            <td>2035 규제 완화(90%) + 유럽산·탄소발자국 우대(프랑스·영국) / 독일 30억 유로 재도입</td>
+          </tr>
+          <tr>
+            <td><strong>중국</strong></td>
+            <td>70%+ (2026 하반기)<br><span style="font-size:0.78rem; color:#94a3b8;">NEV 기준</span></td>
+            <td>BYD(27.2%)·지리(12.2%) 양강 및 치열한 적자생존</td>
+            <td>직접 보조금 종료·구매세 축소 → 이구환신(교체) 및 충전 인프라·배터리 기술 지원</td>
+          </tr>
+          <tr>
+            <td><strong>한국</strong></td>
+            <td>24.2% (2026)</td>
+            <td>국산 49.0% vs 테슬라·중국발 수입 43.8%</td>
+            <td>국내생산세액공제 추진, 국내 공급망 배점 강화, 배터리 리스제 실증</td>
+          </tr>
+          <tr>
+            <td><strong>일본</strong></td>
+            <td>4.6% (2026.10 월간)</td>
+            <td>토요타 1위 등극, 닛산·테슬라·BYD 경쟁</td>
+            <td>CEV 보조금 최대 130만 엔 상향 후 예산 고갈로 11월 조기 마감(차기 축소)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SLIDE 10: REFERENCES -->
+    <section class="slide">
+      <div class="eyebrow">09 · References & Citations</div>
+      <h2>참고문헌 및 인용 출처</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>미국 · 유럽 주요 출처</h3>
+          <ul class="clean" style="font-size: 0.86rem;">
+            <li><strong>Cox Automotive / Kelley Blue Book (2025~2026):</strong> U.S. Electric Vehicle Sales Report & Market Share Analysis.</li>
+            <li><strong>U.S. EIA (2026):</strong> Electric Vehicle Market Trends.</li>
+            <li><strong>Tax Foundation & BPC (2025~2026):</strong> OBBBA EV Tax Credit Repeal Analysis.</li>
+            <li><strong>CARB / NYSERDA / NJ BPU / Colorado Energy Office:</strong> State EV Incentive Guidelines.</li>
+            <li><strong>ACEA & Ember (2025~2026):</strong> New Car Registrations in Europe.</li>
+            <li><strong>europa.eu / service-public.gouv.fr / service.gov.uk:</strong> EU CO₂ Standards & National EV Grants.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>아시아 및 글로벌 주요 출처</h3>
+          <ul class="clean" style="font-size: 0.86rem;">
+            <li><strong>CPCA / CnEVPost / CarNewsChina (2025~2026):</strong> China NEV Penetration & OEM Market Share.</li>
+            <li><strong>BusinessKorea / Korea JoongAng Daily / NewsTree (2026):</strong> South Korea EV Registration & Domestic Production Tax Credit.</li>
+            <li><strong>Japan Today / BigGo / DataM Intelligence (2025~2026):</strong> Japan BEV Sales & METI CEV Subsidy Program.</li>
+            <li><strong>J.D. Power (2025~2026):</strong> Global EV Brand & Model Market Share Tracking.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="controls">
+    <button class="btn" id="prevBtn" onclick="changeSlide(-1)">◀ 이전</button>
+    <span class="page-indicator" id="pageIndicator">1 / 10</span>
+    <button class="btn" id="nextBtn" onclick="changeSlide(1)">다음 ▶</button>
+    <button class="btn" id="fsBtn" onclick="toggleFullscreen()">⛶ 전체화면</button>
+  </div>
+
+  <div class="hint">단축키: ← / → / Space (이동) · F (전체화면)</div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+
+    function updateUI() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      document.getElementById('pageIndicator').textContent = `${current + 1} / ${total}`;
+      document.getElementById('progressFill').style.width = `${((current + 1) / total) * 100}%`;
+      document.getElementById('prevBtn').disabled = current === 0;
+      document.getElementById('nextBtn').disabled = current === total - 1;
+    }
+
+    function changeSlide(dir) {
+      const next = current + dir;
+      if (next >= 0 && next < total) {
+        current = next;
+        updateUI();
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        changeSlide(-1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>
